@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Luquisa — Simulacro Web</title>
+<base href="./">
+  <link rel="stylesheet" href="styles.css" />
+<base href="./"
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+  <div class="wrap topbar__inner">
+
+    <div class="logoWrap">
+      <img src="img/logo-luquisa.png" alt="Luquisa">
+    </div>
+
+<a href="#" class="iconbtn">
+  <img src="img/instagram.png" alt="Instagram">
+</a>
+
+<a href="#" class="iconbtn">
+  <img src="./img/facebook.png" alt="Facebook">
+</a>
+
+<a href="#" class="iconbtn">
+  <img src="./img/tiktok.png" alt="TikTok">
+</a>
+<div class="topSearch">
+  <input id="globalSearch" class="topSearch__input" type="search"
+         placeholder="Global Search…"
+         autocomplete="off" />
+  <button id="globalSearchBtn" class="topSearch__btn" type="button" aria-label="Buscar">🔍</button>
+</div>
+    <nav class="nav" aria-label="Menú principal">
+      <button class="nav__item is-active" data-tab="inicio">INICIO</button>
+      <button class="nav__item" data-tab="productos">PRODUCTOS</button>
+      <button class="nav__item" data-tab="fichas">FICHA TÉCNICA</button>
+      <button class="nav__item" data-tab="funciona">ASÍ FUNCIONA</button>
+      <button class="nav__item" data-tab="nosotros">SOBRE NOSOTROS</button>
+      <button class="nav__item" data-tab="contacto">CONTACTO</button>
+
+      <span class="nav__underline" id="navUnderline" aria-hidden="true"></span>
+    </nav>
+
+  </div>
+</header>
+
+  <!-- BRANDS STRIP -->
+  <section class="brands">
+    <div class="wrap brands__inner">
+      <img class="brandlogo" src="img/brands/wd40.png" alt="WD-40" />
+      <img class="brandlogo" src="img/brands/krownx.png" alt="Krownx" />
+      <img class="brandlogo" src="img/brands/turtlewax.png" alt="Turtle Wax" />
+      <img class="brandlogo" src="img/brands/roadmaster.png" alt="Road Master" />
+      <img class="brandlogo" src="img/brands/zetron.png" alt="Zetron" />
+      <img class="brandlogo" src="img/brands/3en1.png" alt="3-en-1" />
+      <img class="brandlogo" src="img/brands/rislone.png" alt="Rislone" />
+    </div>
+  </section>
+
+  <main class="main">
+
+    <!-- PANEL: INICIO -->
+    <section class="panel is-active" id="panel-inicio" data-panel="inicio">
+      <!-- SLIDER -->
+      <section class="hero">
+        <div class="wrap hero__inner">
+          <div class="hero__text">
+            <h1 id="heroTitle">
+  CALIDAD Y <br>
+  <span class="red">RENDIMIENTO</span><br>
+  <span class="gold">PARA TU MOTOR</span>
+</h1>
+<p id="heroSubtitle">
+  Soluciones profesionales para el cuidado automotriz e industrial.
+</p>
+            <button class="btn primary" data-tab="productos">VER PRODUCTOS</button>
+          </div>
+
+          <div class="hero__slider" aria-label="Slider de productos">
+            <button class="sliderBtn left" id="prevSlide" aria-label="Anterior">‹</button>
+
+            <div class="sliderFrame">
+          <img id="slideImg" src="img/slider-1.png" alt="Imagen del slider" />
+            </div>
+
+            <button class="sliderBtn right" id="nextSlide" aria-label="Siguiente">›</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- WELCOME -->
+      <section class="section">
+        <div class="wrap">
+          <h2 class="title center">BIENVENIDOS A LUQUISA</h2>
+          <p class="center muted">
+            Líderes en productos de limpieza, lubricantes y aditivos a nivel nacional.
+          </p>
+          <p class="center tiny">
+            Ofrecemos una amplia gama de productos y soluciones para mantener tu hogar, vehículo e industria en óptimas condiciones.
+          </p>
+        </div>
+      </section>
+
+      <!-- FEATURED PRODUCTS -->
+      <section class="section">
+        <div class="wrap">
+          <h3 class="title center">PRODUCTOS DESTACADOS</h3>
+
+          <div class="cards" id="featuredGrid">
+            <!-- 3 productos demo -->
+            <article class="card product" data-product-id="p1">
+              <div class="card__img">
+                <img src="img/products/20w50.png" alt="Krownx - Aceite 20w50" />
+              </div>
+              <div class="card__body">
+                <h4>Krownx - Aceite 20W-50</h4>
+                <p class="tiny muted">Ejemplo de producto destacado.</p>
+              </div>
+            </article>
+
+            <article class="card product" data-product-id="p2">
+              <div class="card__img">
+                <img src="img/products/R-01.png" alt="Producto 2" />
+              </div>
+              <div class="card__body">
+                <h4>R-01 Eliminador de Olores</h4>
+                <p class="tiny muted">Ejemplo de producto destacado.</p>
+              </div>
+            </article>
+
+            <article class="card product" data-product-id="p3">
+              <div class="card__img">
+                <img src="img/products/SPECIAL_COOLANT.png" alt="Producto 3" />
+              </div>
+              <div class="card__body">
+                <h4>Road Master Special Coolant</h4>
+                <p class="tiny muted">Ejemplo de producto destacado.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="center" style="margin-top:16px;">
+            <button class="btn primary" data-tab="productos">VER MÁS PRODUCTOS ></button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- PANEL: PRODUCTOS -->
+    <section class="panel" id="panel-productos" data-panel="productos">
+      <div class="wrap">
+        <h2 class="title">PRODUCTOS</h2>
+
+        <div class="toolrow">
+          <input id="searchProducts" class="search" type="search" placeholder="Buscar producto..." />
+          <select id="filterCategory" class="select">
+            <option value="all">Todas las categorías</option>
+            <option value="lubricantes">Lubricantes</option>
+            <option value="quimicos">Químicos</option>
+            <option value="grasas">Grasas</option>
+          </select>
+          <select id="filterBrand" class="select">
+            <option value="all">Todas las marcas</option>
+            <option value="roadmaster">Road Master</option>
+            <option value="krownx">Krownx</option>
+            <option value="zetron">Zetron</option>
+          </select>
+        </div>
+
+        <div class="notice">
+          Aquí deben aparecer los productos por categoría y marcas (ejemplo).
+        </div>
+
+        <div class="cards" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <!-- PANEL: FICHAS -->
+    <section class="panel" id="panel-fichas" data-panel="fichas">
+      <div class="wrap">
+        <h2 class="title">FICHAS TÉCNICAS</h2>
+
+        <div class="toolrow">
+          <input id="searchSheets" class="search" type="search" placeholder="Buscar ficha técnica..." />
+          <select id="filterSheetsCat" class="select">
+            <option value="all">Todas las categorías</option>
+            <option value="lubricantes">Lubricantes</option>
+            <option value="quimicos">Químicos</option>
+            <option value="grasas">Grasas</option>
+          </select>
+        </div>
+
+        <div class="notice">
+          Aquí deben estar las fichas técnicas ordenadas por categorías (ejemplo). Debe haber un buscador.
+        </div>
+
+        <div class="list" id="sheetsList"></div>
+      </div>
+    </section>
+
+    <!-- PANEL: ASI FUNCIONA -->
+    <section class="panel" id="panel-funciona" data-panel="funciona">
+      <div class="wrap">
+        <h2 class="title">ASÍ FUNCIONA</h2>
+        <div class="notice">
+          Aquí deben ir videos / pasos / explicaciones de uso por producto o por categoría (ejemplo).
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL: NOSOTROS -->
+    <section class="panel" id="panel-nosotros" data-panel="nosotros">
+      <div class="wrap">
+        <h2 class="title">SOBRE NOSOTROS</h2>
+        <div class="notice">
+          Aquí va historia, misión, visión, valores e información institucional (ejemplo).
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL: CONTACTO -->
+    <section class="panel" id="panel-contacto" data-panel="contacto">
+      <div class="wrap">
+        <h2 class="title">CONTACTO</h2>
+
+        <div class="contactGrid">
+          <form class="form" onsubmit="event.preventDefault(); alert('Formulario demo');">
+            <div class="row2">
+              <input class="input" placeholder="Nombre" required />
+              <input class="input" placeholder="Empresa" />
+            </div>
+
+   <div class="row2">
+              <input class="input" placeholder="Teléfono" />
+              <input class="input" placeholder="Email" type="email" required />
+
+            </div>
+            <textarea class="input" rows="5" placeholder="Mensaje" required></textarea>
+            <button class="btn primary">ENVIAR</button>
+
+          </form>
+
+
+          <div class="contactInfo">
+            <div class="notice">
+              Aquí iría dirección, mapa, correos, teléfonos, WhatsApp, etc. (ejemplo).
+
+            </div>
+<div style="margin-top:15px; text-align:left;">
+  <button type="button" class="btn secondary" id="btnQuejas">
+    Quejas y/o Reclamos
+  </button>
+</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+<!-- Modal contraseña -->
+<div class="modal" id="qPassModal" aria-hidden="true">
+  <div class="modalBox" role="dialog" aria-modal="true" aria-label="Acceso restringido">
+    <div class="modalTop">
+      <div class="left">
+        <p class="t">Acceso restringido</p>
+        <p class="c">Ingrese la contraseña para continuar</p>
+      </div>
+      <div class="actions">
+        <button class="btn" id="qPassClose">Cerrar</button>
+      </div>
+    </div>
+
+    <div class="modalBody">
+      <input id="qPassInput" type="password" placeholder="Contraseña" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;">
+      <p id="qPassErr" style="margin:10px 0 0; color:#c00; display:none;">Contraseña incorrecta</p>
+      <div style="display:flex; gap:10px; margin-top:12px; justify-content:flex-end;">
+        <button class="btn" id="qPassOk">Entrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Panel/Form de quejas (sección aparte) -->
+<section class="panel" data-panel="quejas" id="panelQuejas" style="display:none;">
+  <h2>QUEJAS Y/O RECLAMOS</h2>
+
+  <div class="contactGrid">
+    <div class="contactCard">
+      <div class="row2">
+        <input placeholder="Nombre" id="qNombre">
+        <input placeholder="Empresa" id="qEmpresa">
+      </div>
+      <div class="row2">
+        <input placeholder="Teléfono" id="qTelefono">
+        <input placeholder="Email" id="qEmail">
+      </div>
+      <textarea placeholder="Detalle de la queja o reclamo" id="qMensaje" rows="6"></textarea>
+
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:10px;">
+        <button class="btn" id="qVolver">Volver a Contacto</button>
+        <button class="btn danger" id="qEnviar">Enviar</button>
+
+      </div>
+    </div>
+  </div>
+</section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__left">
+        <span class="muted tiny">¿NECESITAS AYUDA?</span>
+        <button class="btn ghost" data-tab="contacto">CONTÁCTANOS</button>
+      </div>
+      <div class="footer__right tiny">
+        <span class="muted">Instagram / TikTok: luquisa_panama</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+ <a href="#" class="waFloat" id="waMockBtn" aria-label="Chat de atención">
+  <img src="img/whatsapp.png" alt="WhatsApp">
+</a>
+
+  <!-- SCROLL TO TOP -->
+  <button class="toTop" id="toTop" aria-label="Volver arriba">▲</button>
+
+  <!-- MODAL PRODUCTO -->
+  <div class="modal" id="productModal" aria-hidden="true">
+    <div class="modal__overlay" data-close></div>
+    <div class="modal__box" role="dialog" aria-modal="true" aria-label="Detalle de producto">
+      <button class="modal__close" data-close aria-label="Cerrar">✕</button>
+
+      <div class="modal__content">
+        <div class="modal__img">
+          <img id="modalImg" src="" alt="Producto" />
+        </div>
+
+        <div class="modal__info">
+          <h3 id="modalTitle">Nombre del producto</h3>
+          <p id="modalDesc" class="muted">
+            Aquí debe estar una breve reseña de su uso.
+          </p>
+
+          <div class="pillRow" id="modalPres"></div>
+
+          <div class="modal__actions">
+            <button class="btn warning" id="btnVideo">VER VIDEO</button>
+            <button class="btn primary" id="btnCotizar">COTIZAR</button>
+            <button class="btn ghost" data-close>VOLVER</button>
+          </div>
+
+          <p class="tiny muted" style="margin-top:10px;">
+            (Demo) Botones simulados para UI/UX.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- ===== WhatsApp Chat (DEMO) ===== -->
+<div id="chatMock" class="waModal" aria-hidden="true" style="display:none;">
+  <div class="waBox" role="dialog" aria-modal="true" aria-label="WhatsApp demo">
+    <div class="waTop">
+      <div>
+        <div class="waTitle">WhatsApp (Demo)</div>
+        <div id="chatStatus" class="waStatus">En línea</div>
+      </div>
+      <button id="chatClose" type="button" class="waX">✕</button>
+    </div>
+
+    <div id="chatBody" class="waBody"></div>
+
+    <div class="<ottom">
+      <input id="chatInput" type="text" placeholder="Escribe un mensaje…" />
+      <button id="chatSend" type="button">Enviar</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
