@@ -1,5 +1,56 @@
+let cart = [];
+
+function addToCart(productId){
+const qtyInput = document.getElementById("modalQty");
+const qty = qtyInput ? parseInt(qtyInput.value) : 1;
+  const product = PRODUCTS.find(p => p.id === productId);
+  if(!product) return;
+
+  const existingItem = cart.find(item => item.id === productId);
+
+if(existingItem){
+  existingItem.qty += qty;
+  renderCart();
+  updateCartCount();
+  return;
+}
+ cart.push({
+  ...product,
+  qty
+});
+
+renderCart();
+updateCartCount();
+console.log("Carrito:", JSON.stringify(cart, null, 2));
+}
+
+function updateCartCount(){
+  const cartCount = document.getElementById("cartCount");
+  if(!cartCount) return;
+
+  const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+  cartCount.textContent = totalItems;
+}
+
+function renderCart(){
+  const cartItems = document.getElementById("cartItems");
+  if(!cartItems) return;
+
+  if(cart.length === 0){
+    cartItems.innerHTML = `<p>Tu carrito está vacío.</p>`;
+    return;
+  }
+
+  cartItems.innerHTML = cart.map(item => `
+    <div class="cartItem">
+      <strong>${item.name}</strong><br>
+      ${item.qty} caja${item.qty > 1 ? "s" : ""}
+    </div>
+  `).join("");
+}
+
 // ===== TABS / NAV =====
-const navItems = document.querySelectorAll(".nav__item");
+const navItems = document.querySelectorAll(".nav .nav__item[data-tab]");
 const panels = document.querySelectorAll(".panel");
 const underline = document.getElementById("navUnderline");
 
@@ -8,8 +59,11 @@ function setActiveTab(tab){
   panels.forEach(p => p.classList.toggle("is-active", p.dataset.panel === tab));
   moveUnderline();
   window.scrollTo({ top: 0, behavior: "smooth" });
+if(tab === "productos"){
+  selectedCategory = "todos";
+    renderProducts("all");
 }
-
+}
 function moveUnderline(){
   const active = document.querySelector(".nav__item.is-active");
   if(!active) return;
@@ -50,20 +104,32 @@ let slideIndex = 0;
 let slideTimer = null;
 
 function showSlide(i){
-  slideIndex = (i + sliderImages.length) % sliderImages.length;
-  slideImg.style.opacity = "0";
+  const nextIndex = (i + sliderImages.length) % sliderImages.length;
+  const slider = document.querySelector(".hero__slider");
+
+  slider.classList.remove("in");
+  slider.classList.add("out");
 
   setTimeout(()=>{
+    slideIndex = nextIndex;
+    slideImg.style.transition = "none";
     slideImg.src = sliderImages[slideIndex];
-    slideImg.style.opacity = "1";
+    slideImg.style.transform = "translateX(100%)";
+    updateHeroText(slideIndex);
 
-    updateHeroText(slideIndex);  // 👈 aquí cambia el texto
-  }, 180);
+    requestAnimationFrame(()=>{
+      requestAnimationFrame(()=>{
+        slideImg.style.transition = "transform 1.45s ease";
+        slider.classList.remove("out");
+        slider.classList.add("in");
+        slideImg.style.transform = "translateX(0)";
+      });
+    });
+  }, 420);
 }
-
 function startSlider(){
   if(slideTimer) clearInterval(slideTimer);
-  slideTimer = setInterval(()=> showSlide(slideIndex + 1), 5000);
+  slideTimer = setInterval(()=> showSlide(slideIndex + 1), 8000);
 }
 document.getElementById("prevSlide").addEventListener("click", ()=>{
   showSlide(slideIndex - 1);
@@ -74,6 +140,7 @@ document.getElementById("nextSlide").addEventListener("click", ()=>{
   startSlider();
 });
 startSlider();
+showSlide(0);
 
 const heroTitle = document.getElementById("heroTitle");
 
@@ -104,10 +171,10 @@ function updateHeroText(index){
 // ===== DATA DEMO: productos y fichas =====
 const PRODUCTS = [
   {
-    id:"p2",
+    id:"p4",
     name:"R-01 Eliminador de Olores",
     brand:"roadmaster",
-    category:"quimicos",
+    category:"limpieza",
     img:"img/products/R-01.png",
     desc:"Aquí debe estar una breve reseña del producto y su uso.",
     presentations:["32oz"],
@@ -117,7 +184,7 @@ const PRODUCTS = [
     id:"p3",
     name:"Special Coolant",
     brand:"roadmaster",
-    category:"quimicos",
+    category:"aditivos",
     img:"img/products/SPECIAL_COOLANT.png",
     desc:"Aquí debe estar una breve reseña del producto y su uso.",
     presentations:["32oz", "Galón"],
@@ -132,7 +199,72 @@ const PRODUCTS = [
     desc:"Aquí debe estar una breve reseña del producto y su uso.",
     presentations:["1Qt", "Galón"],
     videoUrl:"#"
-  }
+  },
+  {
+    id:"p2",
+    name: "Sellador de Junta de Cabeza",
+    brand: "Rislone",
+    category: "aditivos",
+    img: "img/products/aditivos.png",
+    desc: "Aditivo sellador de bloque.",
+    presentations: ["567 g"],
+    videoUrl: "#"
+  },
+  {
+    id:"p6",
+    name: "R-05 Desengrasante Multipropósitos",
+    brand: "Road Master",
+    category: "industria alimentaria",
+    img: "img/products/industria_alimentaria.png",
+    desc: "Desengrasante para uso doméstico, ideal para la limpieza de estufas, sobres de granito y más.",
+    presentations: ["32oz"],
+    videoUrl: "#"
+  },
+  
+{
+    id:"p8",
+    name: "Sulfato de Amonio",
+    brand: "Materia Prima",
+    category: "industria quimica",
+    img: "img/products/industria_quimica.png",
+    desc: "Sulfato de Amonio, utilizado en la fabricación de......",
+    presentations: ["120 GLS"],
+    videoUrl: "#"
+  },
+{
+    id:"p5",
+    name: "Pastilla de Cloro para Piscinas",
+    brand: "Road Master",
+    category: "quimicos",
+    img: "img/products/quimicos.png",
+    desc: "Pastilla de cloro multifuncional para piscinas en general",
+    presentations: ["5 unidades - (1000g)"],
+    videoUrl: "#"
+  },
+  {
+    id:"p3.1",
+    name: "Aguarrás",
+    brand: "Road Master",
+    category: "solventes",
+    img: "img/products/solventes.png",
+    desc: "Solvente de pinturas y barnices",
+    presentations: ["16oz", "32oz", "1/2GL", "GL"],
+    videoUrl: "#"
+  },
+  {
+    id:"p9",
+    name: "Cal Hidratada",
+    brand: "Horcalsa",
+    category: "industria de la construccion",
+    img: "img/products/industria_construccion.png",
+    desc: "Hidróxido de calcio utilizado en la construcción para...",
+    presentations: ["25kg"],
+    videoUrl: "#"
+  },
+
+
+
+
 ];
 
 const SHEETS = [
@@ -148,25 +280,42 @@ const searchProducts = document.getElementById("searchProducts");
 const filterCategory = document.getElementById("filterCategory");
 const filterBrand = document.getElementById("filterBrand");
 
-function renderProducts(){
+function renderProducts(category = "all"){
   const q = (searchProducts.value || "").toLowerCase().trim();
   const cat = filterCategory.value;
   const br = filterBrand.value;
 
-  const filtered = PRODUCTS.filter(p=>{
-    const okQ = !q || p.name.toLowerCase().includes(q);
-    const okC = cat === "all" || p.category === cat;
-    const okB = br === "all" || p.brand === br;
-    return okQ && okC && okB;
-  });
+
+ const filtered = PRODUCTS.filter(p=>{
+  const okQ = !q || p.name.toLowerCase().includes(q);
+  const okC = category === "all" || p.category.toLowerCase().trim() === category.toLowerCase().trim();
+  const okB = br === "all" || p.brand === br;
+  return okQ && okC && okB;
+})
+.sort((a,b)=>{
+  const na = parseInt(a.id.replace("p",""));
+  const nb = parseInt(b.id.replace("p",""));
+  return na - nb;
+});
 
   productsGrid.innerHTML = filtered.map(p=>`
     <article class="card product" data-product-id="${p.id}">
       <div class="card__img"><img src="${p.img}" alt="${p.name}" /></div>
       <div class="card__body">
-        <h4>${p.name}</h4>
-        <p class="tiny muted">${p.desc}</p>
-      </div>
+<div class="productCard__top">
+  <button class="productCard__cat" onclick="event.stopPropagation(); openProductsCategory('${p.category}')">
+    ${p.category}
+  </button>
+
+  <div class="productCard__pres">
+    ${(p.presentations || []).map(x => `<span class="pill">${x}</span>`).join("")}
+  </div>
+</div>
+
+<h4>${p.name}</h4>
+<p>${p.desc || ""}</p>
+
+</div>
     </article>
   `).join("") || `<div class="notice">No hay resultados (demo).</div>`;
 
@@ -184,6 +333,35 @@ filterCategory.addEventListener("change", renderProducts);
 filterBrand.addEventListener("change", renderProducts);
 renderProducts();
 
+document.querySelectorAll(".dropdownMenu a[data-category]").forEach(link=>{
+  link.addEventListener("click", (e)=>{
+    e.preventDefault();
+
+    const category = link.dataset.category;
+    selectedCategory = category;
+
+    setActiveTab("productos");
+
+    if(category === "materia-prima"){
+      renderProductsByParentCategory("materia-prima");
+    } else {
+      renderProducts(category);
+    }
+  });
+});
+
+
+
+function openProductsCategory(category){
+  setActiveTab("productos");
+  filterCategory.value = category;
+  renderProducts(category);
+}
+
+window.openProductsCategory = function(category){
+  setActiveTab("productos");
+  renderProducts(category);
+};
 
 // ===== RENDER FICHAS =====
 const sheetsList = document.getElementById("sheetsList");
@@ -222,17 +400,24 @@ const modalDesc = document.getElementById("modalDesc");
 const modalPres = document.getElementById("modalPres");
 const btnVideo = document.getElementById("btnVideo");
 const btnCotizar = document.getElementById("btnCotizar");
+let selectedCategory = "todos";
 
 function openProductModal(id){
   const p = PRODUCTS.find(x=>x.id===id);
   if(!p) return;
 
   modalImg.src = p.img;
-  modalTitle.textContent = "Aquí debe estar el nombre del producto: " + p.name;
+  modalTitle.textContent = "" + p.name;
    modalPres.innerHTML = (p.presentations || []).map(x=>`<span class="pill">${x}</span>`).join("");
+   modalPres.innerHTML += `
+  <div class="modalQty">
+    <label>Cajas:</label>
+    <input id="modalQty" type="number" min="1" value="1">
+  </div>
+`;
 
   btnVideo.onclick = ()=> alert("Aquí iría el video del producto (demo).");
-  btnCotizar.onclick = ()=> alert("Aquí iría cotizar / formulario / WhatsApp (demo).");
+  btnCotizar.onclick = ()=> addToCart(id);("Aquí iría cotizar / formulario / WhatsApp (demo).");
 
   modal.setAttribute("aria-hidden", "false");
 }
@@ -301,6 +486,12 @@ function filterProducts(term){
 searchProducts?.addEventListener("input", (e)=>{
   filterProducts(e.target.value);
 });
+
+// ==== FUNCION PARA CATEGORIA DE PRODUCTOS ====
+
+
+
+
 
 
 // ===== BUSCADOR GENERAL (arriba en header) =====
@@ -567,9 +758,19 @@ document.addEventListener("DOMContentLoaded", () => {
     console.log("CLICK waBtn ✅");
     openChat();
   });
+const cartBtn = document.getElementById("cartBtn");
+const cartModal = document.getElementById("cartModal");
 
- 
+cartBtn.onclick = () => {
+  cartModal.style.display = "flex";
+};
+ const cartCloseBtn = document.getElementById("cartCloseBtn");
+
+cartCloseBtn?.addEventListener("click", () => {
+  cartModal.style.display = "none";
 });
+});
+
 
 // Debug dentro de openChat
 const _openChat = openChat;

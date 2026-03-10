@@ -7,6 +7,7 @@
 <base href="./">
   <link rel="stylesheet" href="styles.css" />
 <base href="./"
+
 </head>
 <body>
 
@@ -36,17 +37,36 @@
   <button id="globalSearchBtn" class="topSearch__btn" type="button" aria-label="Buscar">🔍</button>
 </div>
     <nav class="nav" aria-label="Menú principal">
-      <button class="nav__item is-active" data-tab="inicio">INICIO</button>
-      <button class="nav__item" data-tab="productos">PRODUCTOS</button>
-      <button class="nav__item" data-tab="fichas">FICHA TÉCNICA</button>
-      <button class="nav__item" data-tab="funciona">ASÍ FUNCIONA</button>
-      <button class="nav__item" data-tab="nosotros">SOBRE NOSOTROS</button>
-      <button class="nav__item" data-tab="contacto">CONTACTO</button>
+  <button class="nav__item is-active" data-tab="inicio">INICIO</button>
 
-      <span class="nav__underline" id="navUnderline" aria-hidden="true"></span>
-    </nav>
+  <div class="nav__dropdown">
+  <button class="nav__item" type="button" data-tab="productos">PRODUCTOS</button>
 
+  <div class="dropdownMenu">
+  <a href="#" data-category="lubricantes">LUBRICANTES</a>
+  <a href="#" data-category="aditivos">ADITIVOS</a>
+  <a href="#" data-category="solventes">SOLVENTES</a>
+  <a href="#" data-category="limpieza">LIMPIEZA</a>
+  <a href="#" data-category="quimicos">QUÍMICOS</a>
+
+  <div class="dropdownSubmenu">
+    <a href="#" data-category="materia-prima">MATERIA PRIMA ▸</a>
+    <div class="submenu">
+      <a href="#" data-category="industria alimentaria">INDUSTRIA ALIMENTARIA</a>
+      <a href="#" data-category="industria quimica">INDUSTRIA QUÍMICA</a>
+      <a href="#" data-category="industria de la construccion">INDUSTRIA DE LA CONSTRUCCIÓN</a>
+    </div>
   </div>
+</div>
+
+  <button class="nav__item" data-tab="fichas">FICHA TÉCNICA</button>
+  <button class="nav__item" data-tab="funciona">ASÍ FUNCIONA</button>
+  <button class="nav__item" data-tab="nosotros">SOBRE NOSOTROS</button>
+  <button class="nav__item" data-tab="contacto">CONTACTO</button>
+
+  <span class="nav__underline" id="navUnderline" aria-hidden="true"></span>
+</nav>
+<button id="cartBtn" class="cartBtn">🛒 <span id="cartCount">0</span></button>
 </header>
 
   <!-- BRANDS STRIP -->
@@ -387,5 +407,20 @@
 </div>
 
 <script src="app.js"></script>
+<div class="cartModal" id="cartModal" aria-hidden="true">
+  <div class="cartModal__box">
+    <button class="cartModal__close" id="cartCloseBtn" aria-label="Cerrar carrito">×</button>
+
+    <h3>Carrito de cotización</h3>
+
+    <div id="cartItems">
+      <p>Tu carrito está vacío.</p>
+    </div>
+
+    <div class="cartModal__actions">
+      <button id="cartSendBtn">Enviar cotización</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>
